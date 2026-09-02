@@ -39,7 +39,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "c:/VulkanProject/Code/out/build/x64-Debug"
+			"value" : "c:/VulkanPBR/Code/out/build/x64-Debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -483,7 +483,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/VulkanProject/Code/out/build/x64-Debug/CMakeFiles/pkgRedirects"
+			"value" : "C:/VulkanPBR/Code/out/build/x64-Debug/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -543,7 +543,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/VulkanProject/Code"
+			"value" : "C:/VulkanPBR/Code"
 		},
 		{
 			"name" : "CMAKE_INSTALL_PREFIX",
@@ -555,7 +555,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "C:/VulkanProject/Code/out/install/x64-Debug"
+			"value" : "C:/VulkanPBR/Code/out/install/x64-Debug"
 		},
 		{
 			"name" : "CMAKE_LINKER",
@@ -1091,7 +1091,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/VulkanProject/Code/out/build/x64-Debug"
+			"value" : "C:/VulkanPBR/Code/out/build/x64-Debug"
 		},
 		{
 			"name" : "VulkanFramework_IS_TOP_LEVEL",
@@ -1115,7 +1115,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/VulkanProject/Code"
+			"value" : "C:/VulkanPBR/Code"
 		}
 	],
 	"kind" : "cache",

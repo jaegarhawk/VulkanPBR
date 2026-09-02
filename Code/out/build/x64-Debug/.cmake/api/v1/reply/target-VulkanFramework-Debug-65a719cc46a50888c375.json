@@ -79,7 +79,7 @@
 				{
 					"backtrace" : 5,
 					"isSystem" : true,
-					"path" : "C:/VulkanProject/Code/../ThirdParty/GLFW/include"
+					"path" : "C:/VulkanPBR/Code/../ThirdParty/GLFW/include"
 				}
 			],
 			"language" : "CXX",
@@ -129,12 +129,12 @@
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "-LIBPATH:C:\\VulkanProject\\Code\\SYSTEM",
+				"fragment" : "-LIBPATH:C:\\VulkanPBR\\Code\\SYSTEM",
 				"role" : "libraryPath"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "-LIBPATH:C:\\VulkanProject\\Code\\..\\ThirdParty\\GLFW\\lib",
+				"fragment" : "-LIBPATH:C:\\VulkanPBR\\Code\\..\\ThirdParty\\GLFW\\lib",
 				"role" : "libraryPath"
 			},
 			{

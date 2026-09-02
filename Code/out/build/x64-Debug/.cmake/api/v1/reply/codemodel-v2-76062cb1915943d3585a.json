@@ -69,14 +69,14 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "VulkanFramework::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-VulkanFramework-Debug-0b0b31c6b9ef96a1a288.json",
+					"jsonFile" : "target-VulkanFramework-Debug-65a719cc46a50888c375.json",
 					"name" : "VulkanFramework",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "platformLib::@06522778d3acbe1b37c9",
-					"jsonFile" : "target-platformLib-Debug-b061e683a212fc9a8d1b.json",
+					"jsonFile" : "target-platformLib-Debug-9f4ee6f2ab1a2d6d08b1.json",
 					"name" : "platformLib",
 					"projectIndex" : 0
 				}
@@ -86,8 +86,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/VulkanProject/Code/out/build/x64-Debug",
-		"source" : "C:/VulkanProject/Code"
+		"build" : "C:/VulkanPBR/Code/out/build/x64-Debug",
+		"source" : "C:/VulkanPBR/Code"
 	},
 	"version" : 
 	{

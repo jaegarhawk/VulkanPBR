@@ -845,8 +845,8 @@
 	"kind" : "cmakeFiles",
 	"paths" : 
 	{
-		"build" : "C:/VulkanProject/Code/out/build/x64-Debug",
-		"source" : "C:/VulkanProject/Code"
+		"build" : "C:/VulkanPBR/Code/out/build/x64-Debug",
+		"source" : "C:/VulkanPBR/Code"
 	},
 	"version" : 
 	{

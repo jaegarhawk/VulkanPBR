@@ -1,7 +1,7 @@
-C:/VulkanProject/Code/out/build/x64-Debug/CMakeFiles/Shaders.dir
-C:/VulkanProject/Code/out/build/x64-Debug/CMakeFiles/VulkanFramework.dir
-C:/VulkanProject/Code/out/build/x64-Debug/CMakeFiles/edit_cache.dir
-C:/VulkanProject/Code/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
-C:/VulkanProject/Code/out/build/x64-Debug/platform/CMakeFiles/platformLib.dir
-C:/VulkanProject/Code/out/build/x64-Debug/platform/CMakeFiles/edit_cache.dir
-C:/VulkanProject/Code/out/build/x64-Debug/platform/CMakeFiles/rebuild_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/CMakeFiles/Shaders.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/CMakeFiles/VulkanFramework.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/platform/CMakeFiles/platformLib.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/platform/CMakeFiles/edit_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/platform/CMakeFiles/rebuild_cache.dir

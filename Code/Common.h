@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <memory> // smart pointers
 #include <utility> // custom define functions

@@ -12,8 +12,10 @@ namespace VKFW {
 		void initVulkan();
 		void mainLoop();
 		void cleanUp();
+		void onResize(int w, int h);
 
 		Ref<platform::Window> mWindow;
 		int mWidth{ 1280 }, mHeight{ 720 };
+		bool mFramebufferResized{ false };
 	};
 }

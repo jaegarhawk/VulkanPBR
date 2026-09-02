@@ -1,5 +1,20 @@
 # ninja log v6
-355	784	8100638434622294	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	5684212605d64dc3
-786	822	8100638438933262	platform/platformLib.lib	c22038bd088e8578
-6	1141	8100638442242357	C:/VulkanProject/Code/shaders/spv/test_frag.spv	6d9e50730f7d0f1e
-173	1143	8100638442242357	C:/VulkanProject/Code/shaders/spv/test_vert.spv	7391afde6aa3fae4
+727	1171	8100644221490766	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	8153fd0ac1d4b87c
+1173	1211	8100644225951823	platform/platformLib.lib	c22038bd088e8578
+480	1444	8100644228463270	C:/VulkanPBR/Code/shaders/spv/test_vert.spv	73f805fb106fd05a
+6	1521	8100644229248947	C:/VulkanPBR/Code/shaders/spv/test_frag.spv	5f437c271595aede
+51	501	8100648331166075	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	8153fd0ac1d4b87c
+56	515	8100648331216761	CMakeFiles/VulkanFramework.dir/VulkanApp.cpp.obj	88da16340998f64d
+66	519	8100648331314553	CMakeFiles/VulkanFramework.dir/main.cpp.obj	4a5a9b2347863ebb
+502	537	8100648335676785	platform/platformLib.lib	c22038bd088e8578
+537	804	8100648336030898	VulkanFramework.exe	abe787d56f74e525
+26	774	8100656469950665	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	8153fd0ac1d4b87c
+32	785	8100656470006470	CMakeFiles/VulkanFramework.dir/VulkanApp.cpp.obj	88da16340998f64d
+36	789	8100656470042334	CMakeFiles/VulkanFramework.dir/main.cpp.obj	4a5a9b2347863ebb
+775	814	8100656477436626	platform/platformLib.lib	c22038bd088e8578
+815	996	8100656477831412	VulkanFramework.exe	abe787d56f74e525
+41	511	8100661686815993	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	8153fd0ac1d4b87c
+53	521	8100661686923864	CMakeFiles/VulkanFramework.dir/main.cpp.obj	4a5a9b2347863ebb
+48	525	8100661686877360	CMakeFiles/VulkanFramework.dir/VulkanApp.cpp.obj	88da16340998f64d
+511	551	8100661691513739	platform/platformLib.lib	c22038bd088e8578
+551	721	8100661691911074	VulkanFramework.exe	abe787d56f74e525
