@@ -31,7 +31,7 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 70,
+				"line" : 71,
 				"parent" : 0
 			},
 			{
@@ -43,13 +43,13 @@
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 71,
+				"line" : 72,
 				"parent" : 0
 			},
 			{
 				"command" : 3,
 				"file" : 0,
-				"line" : 73,
+				"line" : 74,
 				"parent" : 0
 			},
 			{
@@ -107,6 +107,10 @@
 		{
 			"backtrace" : 3,
 			"id" : "platformLib::@06522778d3acbe1b37c9"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "vulkancoreLib::@c3e27b0fb376ec0e6d54"
 		}
 	],
 	"id" : "VulkanFramework::@6890427a1f51a3e7e1df",
@@ -150,6 +154,11 @@
 			{
 				"backtrace" : 3,
 				"fragment" : "platform\\platformLib.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "vulkancore\\vulkancoreLib.lib",
 				"role" : "libraries"
 			},
 			{

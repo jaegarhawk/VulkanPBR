@@ -8,7 +8,8 @@
 					"build" : ".",
 					"childIndexes" : 
 					[
-						1
+						1,
+						2
 					],
 					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
 					"minimumCMakeVersion" : 
@@ -37,6 +38,21 @@
 					[
 						2
 					]
+				},
+				{
+					"build" : "vulkancore",
+					"jsonFile" : "directory-vulkancore-Debug-1f405ff3862aef0f91b3.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "vulkancore",
+					"targetIndexes" : 
+					[
+						3
+					]
 				}
 			],
 			"name" : "Debug",
@@ -46,14 +62,16 @@
 					"directoryIndexes" : 
 					[
 						0,
-						1
+						1,
+						2
 					],
 					"name" : "VulkanFramework",
 					"targetIndexes" : 
 					[
 						0,
 						1,
-						2
+						2,
+						3
 					]
 				}
 			],
@@ -69,7 +87,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "VulkanFramework::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-VulkanFramework-Debug-65a719cc46a50888c375.json",
+					"jsonFile" : "target-VulkanFramework-Debug-5be9cca7065dbf637c4a.json",
 					"name" : "VulkanFramework",
 					"projectIndex" : 0
 				},
@@ -78,6 +96,13 @@
 					"id" : "platformLib::@06522778d3acbe1b37c9",
 					"jsonFile" : "target-platformLib-Debug-9f4ee6f2ab1a2d6d08b1.json",
 					"name" : "platformLib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "vulkancoreLib::@c3e27b0fb376ec0e6d54",
+					"jsonFile" : "target-vulkancoreLib-Debug-8f09995951d3a789c403.json",
+					"name" : "vulkancoreLib",
 					"projectIndex" : 0
 				}
 			]
