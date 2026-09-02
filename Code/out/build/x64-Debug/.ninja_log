@@ -1,0 +1,5 @@
+# ninja log v6
+355	784	8100638434622294	platform/CMakeFiles/platformLib.dir/Window.cpp.obj	5684212605d64dc3
+786	822	8100638438933262	platform/platformLib.lib	c22038bd088e8578
+6	1141	8100638442242357	C:/VulkanProject/Code/shaders/spv/test_frag.spv	6d9e50730f7d0f1e
+173	1143	8100638442242357	C:/VulkanProject/Code/shaders/spv/test_vert.spv	7391afde6aa3fae4
