@@ -1,6 +1,7 @@
 #pragma once
 #include "Common.h"
 #include "platform/Window.h"
+#include "vulkancore/Instance.h"
 
 namespace VKFW {
 	class VulkanApp {
@@ -15,6 +16,8 @@ namespace VKFW {
 		void onResize(int w, int h);
 
 		Ref<platform::Window> mWindow;
+		Ref<vulkancore::Instance> mInstance;
+		// TODO L4.4: Ref<vulkancore::WindowSurface> mSurface;
 		int mWidth{ 1280 }, mHeight{ 720 };
 		bool mFramebufferResized{ false };
 	};

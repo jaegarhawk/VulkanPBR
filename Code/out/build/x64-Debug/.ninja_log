@@ -11,3 +11,9 @@
 20	911	8100750666021127	vulkancore/CMakeFiles/vulkancoreLib.dir/Instance.cpp.obj	83237e93cab5971d
 912	952	8100750674932677	vulkancore/vulkancoreLib.lib	1319844ead41f2a
 952	1156	8100750675340211	VulkanFramework.exe	64fe466b1af1009a
+47	930	8101960866229645	vulkancore/CMakeFiles/vulkancoreLib.dir/WindowSurface.cpp.obj	2050948e14257c93
+57	934	8101960866326589	CMakeFiles/VulkanFramework.dir/main.cpp.obj	4a5a9b2347863ebb
+53	938	8101960866280810	CMakeFiles/VulkanFramework.dir/VulkanApp.cpp.obj	88da16340998f64d
+42	942	8101960866172559	vulkancore/CMakeFiles/vulkancoreLib.dir/Instance.cpp.obj	83237e93cab5971d
+942	988	8101960875180210	vulkancore/vulkancoreLib.lib	1319844ead41f2a
+988	1271	8101960875634789	VulkanFramework.exe	64fe466b1af1009a

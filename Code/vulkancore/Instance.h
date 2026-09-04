@@ -13,8 +13,8 @@ namespace VKFW::vulkancore {
     private:
         // TODO L4.3: setupDebugger()
         // TODO L4.3: checkValidationLayerSupport()
-        // TODO L4.2: getRequiredExtensions()
-        // TODO L4.2: printAvailableExtensions()
+        std::vector<const char*> getRequiredExtensions();
+        void printAvailableExtensions();
 
         // TODO L4.1: private members (mInstance, mDebugger, mEnableValidationLayer)
         VkInstance mInstance{ VK_NULL_HANDLE };
