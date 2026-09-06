@@ -18,7 +18,7 @@ namespace VKFW {
 	}
 
 	void VulkanApp::initVulkan() {
-		mInstance = MakeRef<vulkancore::Instance>(false);
+		mInstance = MakeRef<vulkancore::Instance>(true);
 		// TODO L4.4: create WindowSurface
 	}
 
