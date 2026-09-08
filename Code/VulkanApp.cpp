@@ -19,7 +19,7 @@ namespace VKFW {
 
 	void VulkanApp::initVulkan() {
 		mInstance = MakeRef<vulkancore::Instance>(true);
-		// TODO L4.4: create WindowSurface
+		mSurface = MakeRef<vulkancore::WindowSurface>(mInstance, mWindow);
 	}
 
 	void VulkanApp::mainLoop() {
@@ -29,7 +29,7 @@ namespace VKFW {
 	}
 
 	void VulkanApp::cleanUp() {
-		// TODO L4.4: mSurface.reset()
+		mSurface.reset();
 		mInstance.reset();
 		mWindow.reset();
 	}

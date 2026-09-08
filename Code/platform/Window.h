@@ -12,6 +12,7 @@ namespace VKFW::platform {
 
 		using ResizeFn = std::function<void(int, int)>;
 		void setOnResize(ResizeFn fn) { mOnResize = std::move(fn); }
+		GLFWwindow* getWindow() { return mWindow; }
 	
 	private:
 		ResizeFn mOnResize;
