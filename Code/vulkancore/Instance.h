@@ -11,8 +11,8 @@ namespace VKFW::vulkancore {
         VkInstance getInstance() const { return mInstance; }
 
     private:
-        // TODO L4.3: setupDebugger()
-        // TODO L4.3: checkValidationLayerSupport()
+        void setupDebugger();
+        bool checkValidationLayerSupport();
         std::vector<const char*> getRequiredExtensions();
         void printAvailableExtensions();
 

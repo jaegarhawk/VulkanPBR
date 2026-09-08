@@ -4,11 +4,38 @@
 
 namespace VKFW::vulkancore {
 
-    // TODO L4.3: debugCallBack static function
+    static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallBack(
+        VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+        VkDebugUtilsMessageTypeFlagsEXT messageType,
+        const VkDebugUtilsMessengerCallbackDataEXT* pMessageData,
+        void* pUserData) {
+        std::cout << "ValidationLayer: " << pMessageData->pMessage << std::endl;
+        return VK_FALSE;
+    }
 
-    // TODO L4.3: CreateDebugUtilsMessengerEXT wrapper
+    static VkResult CreateDebugUtilsMessengerExt(
+        VkInstance instance,
+        const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo,
+        const VkAllocationCallbacks* pAllocator,
+        VkDebugUtilsMessengerEXT* debugMessenger)
+    {
+        auto func = (PFN_vkCreateDebugUtilsMessengerEXT)
+            vkGetInstanceProcAddr(instance, "vkCreateDebugUtilsMessengerEXT");
+        if (func != nullptr)
+            return func(instance, pCreateInfo, pAllocator, debugMessenger);
+        return VK_ERROR_EXTENSION_NOT_PRESENT;
+    }
 
-    // TODO L4.3: DestroyDebugUtilsMessengerEXT wrapper
+    static void DestroyDebugUtilsMessengerEXT(
+        VkInstance instance,
+        VkDebugUtilsMessengerEXT debugMessenger,
+        const VkAllocationCallbacks* pAllocator)
+    {
+        auto func = (PFN_vkDestroyDebugUtilsMessengerEXT)
+            vkGetInstanceProcAddr(instance, "vkDestroyDebugUtilsMessengerEXT");
+        if (func != nullptr)
+            func(instance, debugMessenger, pAllocator);
+    }
 
     void Instance::printAvailableExtensions() {
         uint32_t extensionCount = 0;
@@ -27,17 +54,57 @@ namespace VKFW::vulkancore {
         const char** glfwExts = glfwGetRequiredInstanceExtensions(&glfwExtCount);
 
         std::vector<const char*> extensions(glfwExts, glfwExts + glfwExtCount);
+        extensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         return extensions;
     }
 
-    // TODO L4.3: checkValidationLayerSupport implementation
+    bool Instance::checkValidationLayerSupport()
+    {
+        uint32_t layerCount = 0;
+        vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
+        std::vector<VkLayerProperties> availableLayers(layerCount);
+        vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
 
-    // TODO L4.3: setupDebugger implementation
+        for (const auto& layerName : validationLayers) {
+            bool layerFound = false;
+            for (const auto& layerProp : availableLayers) {
+                if (std::strcmp(layerProp.layerName, layerName) == 0){
+                    layerFound = true;
+                    break;
+                }
+            }
+            if (!layerFound) return false;
+        }
+
+        return true;
+    }
+
+    void Instance::setupDebugger() {
+        if (!mEnableValidationLayer) return;
+
+        VkDebugUtilsMessengerCreateInfoEXT createInfo{};
+        createInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
+        createInfo.messageSeverity =
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+        createInfo.messageType =
+            VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
+            VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+
+        createInfo.pfnUserCallback = debugCallBack;
+
+        if (CreateDebugUtilsMessengerExt(mInstance, &createInfo, nullptr, &mDebugger) != VK_SUCCESS)
+            throw std::runtime_error("Error: failed to create debugger");
+    }
 
     Instance::Instance(bool enableValidationLayer)
         : mEnableValidationLayer(enableValidationLayer)
     {
-        // TODO L4.3: validation layer check
+        if (mEnableValidationLayer && !checkValidationLayerSupport()) {
+            throw std::runtime_error("Error: validation layer is not supported.");
+        }
 
         // TODO L4.2: version check, appInfo, createInfo, vkCreateInstance
         uint32_t supportedVersion = VK_API_VERSION_1_0;
@@ -60,16 +127,21 @@ namespace VKFW::vulkancore {
         ci.pApplicationInfo = &appInfo;
         ci.enabledExtensionCount = static_cast<uint32_t>(extensions.size());
         ci.ppEnabledExtensionNames = extensions.data();
+        if (mEnableValidationLayer) {
+            ci.enabledLayerCount = static_cast<uint32_t>(validationLayers.size());
+            ci.ppEnabledLayerNames = validationLayers.data();
+        }
 
         if (vkCreateInstance(&ci, nullptr, &mInstance) != VK_SUCCESS) {
             throw std::runtime_error("Error: failed to create instance");
         }
-
-        // TODO L4.3: setupDebugger call
+        setupDebugger();
     }
 
     Instance::~Instance() {
-        // TODO L4.3: destroy debug messenger
+        if (mEnableValidationLayer) {
+            DestroyDebugUtilsMessengerEXT(mInstance, mDebugger, nullptr);
+        }
         vkDestroyInstance(mInstance, nullptr);
     }
 
