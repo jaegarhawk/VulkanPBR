@@ -1,0 +1,143 @@
+#include "device.h"
+
+
+namespace VKFW::vulkancore {
+
+    Device::Device(Ref<Instance> instance, Ref<WindowSurface> surface)
+        : mInstance(instance), mSurface(surface)
+    {
+        pickPhysicalDevice();
+        initQueueFamilies(mPhysicalDevice);
+        createLogicalDevice();
+    }
+
+    Device::~Device() {
+        vkDestroyDevice(mDevice, nullptr);
+    }
+
+    void Device::pickPhysicalDevice() {
+        uint32_t deviceCount = 0;
+        vkEnumeratePhysicalDevices(mInstance->getInstance(), &deviceCount, nullptr);
+        if (deviceCount == 0) {
+            throw std::runtime_error("no Vulkan-capable GPU found");
+        }
+
+        std::vector<VkPhysicalDevice> devices(deviceCount);
+        vkEnumeratePhysicalDevices(mInstance->getInstance(), &deviceCount, devices.data());
+
+        for (const auto& device : devices) {
+            VkPhysicalDeviceProperties props;
+            vkGetPhysicalDeviceProperties(device, &props);
+
+            VkPhysicalDeviceFeatures features;
+            vkGetPhysicalDeviceFeatures(device, &features);
+
+            // must support the swapchain extension
+            uint32_t extCount = 0;
+            vkEnumerateDeviceExtensionProperties(device, nullptr, &extCount, nullptr);
+            std::vector<VkExtensionProperties> exts(extCount);
+            vkEnumerateDeviceExtensionProperties(device, nullptr, &extCount, exts.data());
+
+            bool hasSwapchain = false;
+            for (const auto& ext : exts)
+            {
+                if (std::string(ext.extensionName) == VK_KHR_SWAPCHAIN_EXTENSION_NAME) {
+                    hasSwapchain = true;
+                    break;
+                }
+            }
+            if (!hasSwapchain) continue;
+
+            // check for graphics and present queue families
+            uint32_t qfCount = 0;
+            vkGetPhysicalDeviceQueueFamilyProperties(device, &qfCount, nullptr);
+            std::vector<VkQueueFamilyProperties> qfs(qfCount);
+            vkGetPhysicalDeviceQueueFamilyProperties(device, &qfCount, qfs.data());
+            
+            bool hasGraphics = false, hasPresent = false;
+
+            for (uint32_t i = 0; i < qfCount; i++)
+            {
+                if (qfs[i].queueFlags & VK_QUEUE_GRAPHICS_BIT) {
+                    hasGraphics = true;
+                    VkBool32 present = false;
+                    vkGetPhysicalDeviceSurfaceSupportKHR(device, i, mSurface->getSurface(), &present);
+                    if (present) {
+                        hasPresent = true;
+                    }
+                }
+            }
+            if (hasGraphics && hasPresent) {
+                mPhysicalDevice = device;
+                std::cout << "GPU: " << props.deviceName << std::endl;
+                return;
+            }
+        }
+
+        throw std::runtime_error("no suitable GPU found");
+
+    }
+
+    void Device::initQueueFamilies(VkPhysicalDevice device) {
+        uint32_t count = 0;
+        vkGetPhysicalDeviceQueueFamilyProperties(device, &count, nullptr);
+        std::vector<VkQueueFamilyProperties> families(count);
+        vkGetPhysicalDeviceQueueFamilyProperties(device, &count, families.data());
+
+        for (uint32_t i = 0; i < count; i++) {
+            if (families[i].queueFlags & VK_QUEUE_GRAPHICS_BIT)
+                mGraphicQueueFamily = i;
+
+            VkBool32 presentSupport = false;
+            vkGetPhysicalDeviceSurfaceSupportKHR(device, i, mSurface->getSurface(), &presentSupport);
+            if (presentSupport) mPresentQueueFamily = i;
+        }
+
+        if (!isQueueFamilyComplete()) {
+            throw std::runtime_error("queue families incomplete");
+        }
+    }
+
+    bool Device::isQueueFamilyComplete() {
+        return mGraphicQueueFamily.has_value() && mPresentQueueFamily.has_value();
+    }
+    
+    void Device::createLogicalDevice() {
+        // get queue family indices
+        std::set<uint32_t> uniqueFamilies = {
+            mGraphicQueueFamily.value(),
+            mPresentQueueFamily.value()
+        };
+
+        float priority = 1.0f;
+        std::vector<VkDeviceQueueCreateInfo> queueCIs;
+        for (uint32_t family : uniqueFamilies) {
+            VkDeviceQueueCreateInfo ci{};
+            ci.sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO;
+            ci.queueFamilyIndex = family;
+            ci.queueCount = 1;
+            ci.pQueuePriorities = &priority;
+            queueCIs.push_back(ci);
+        }
+
+        // feature only what we need in part 1
+        VkPhysicalDeviceFeatures features{};
+        features.samplerAnisotropy = VK_TRUE;
+
+        VkDeviceCreateInfo ci{};
+        ci.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+        ci.queueCreateInfoCount = static_cast<uint32_t>(queueCIs.size());
+        ci.pQueueCreateInfos = queueCIs.data();
+        ci.pEnabledFeatures = &features;
+        ci.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size());
+        ci.ppEnabledExtensionNames = deviceExtensions.data();
+
+        if (vkCreateDevice(mPhysicalDevice, &ci, nullptr, &mDevice) != VK_SUCCESS) {
+            throw std::runtime_error("failed to create logical device");
+        }
+
+        vkGetDeviceQueue(mDevice, mGraphicQueueFamily.value(), 0, &mGraphicQueue);
+        vkGetDeviceQueue(mDevice, mPresentQueueFamily.value(), 0, &mPresentQueue);
+    }
+
+} // namespace VKFW::vulkancore

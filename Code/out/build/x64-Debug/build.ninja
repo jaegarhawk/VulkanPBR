@@ -216,6 +216,22 @@ build platform\rebuild_cache: phony platform\CMakeFiles\rebuild_cache.util
 
 build cmake_object_order_depends_target_vulkancoreLib: phony || .
 
+build vulkancore\CMakeFiles\vulkancoreLib.dir\Commandpool.cpp.obj: CXX_COMPILER__vulkancoreLib_unscanned_Debug C$:\VulkanPBR\Code\vulkancore\Commandpool.cpp || cmake_object_order_depends_target_vulkancoreLib
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd
+  INCLUDES = -external:IC:\VulkanSDK\1.4.350.0\include -external:IC:\VulkanPBR\Code\..\ThirdParty\GLFW\include -external:W0
+  OBJECT_DIR = vulkancore\CMakeFiles\vulkancoreLib.dir
+  OBJECT_FILE_DIR = vulkancore\CMakeFiles\vulkancoreLib.dir
+  TARGET_COMPILE_PDB = vulkancore\CMakeFiles\vulkancoreLib.dir\vulkancoreLib.pdb
+  TARGET_PDB = vulkancore\vulkancoreLib.pdb
+
+build vulkancore\CMakeFiles\vulkancoreLib.dir\Device.cpp.obj: CXX_COMPILER__vulkancoreLib_unscanned_Debug C$:\VulkanPBR\Code\vulkancore\Device.cpp || cmake_object_order_depends_target_vulkancoreLib
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd
+  INCLUDES = -external:IC:\VulkanSDK\1.4.350.0\include -external:IC:\VulkanPBR\Code\..\ThirdParty\GLFW\include -external:W0
+  OBJECT_DIR = vulkancore\CMakeFiles\vulkancoreLib.dir
+  OBJECT_FILE_DIR = vulkancore\CMakeFiles\vulkancoreLib.dir
+  TARGET_COMPILE_PDB = vulkancore\CMakeFiles\vulkancoreLib.dir\vulkancoreLib.pdb
+  TARGET_PDB = vulkancore\vulkancoreLib.pdb
+
 build vulkancore\CMakeFiles\vulkancoreLib.dir\Instance.cpp.obj: CXX_COMPILER__vulkancoreLib_unscanned_Debug C$:\VulkanPBR\Code\vulkancore\Instance.cpp || cmake_object_order_depends_target_vulkancoreLib
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd
   INCLUDES = -external:IC:\VulkanSDK\1.4.350.0\include -external:IC:\VulkanPBR\Code\..\ThirdParty\GLFW\include -external:W0
@@ -240,7 +256,7 @@ build vulkancore\CMakeFiles\vulkancoreLib.dir\WindowSurface.cpp.obj: CXX_COMPILE
 #############################################
 # Link the static library vulkancore\vulkancoreLib.lib
 
-build vulkancore\vulkancoreLib.lib: CXX_STATIC_LIBRARY_LINKER__vulkancoreLib_Debug vulkancore\CMakeFiles\vulkancoreLib.dir\Instance.cpp.obj vulkancore\CMakeFiles\vulkancoreLib.dir\WindowSurface.cpp.obj
+build vulkancore\vulkancoreLib.lib: CXX_STATIC_LIBRARY_LINKER__vulkancoreLib_Debug vulkancore\CMakeFiles\vulkancoreLib.dir\Commandpool.cpp.obj vulkancore\CMakeFiles\vulkancoreLib.dir\Device.cpp.obj vulkancore\CMakeFiles\vulkancoreLib.dir\Instance.cpp.obj vulkancore\CMakeFiles\vulkancoreLib.dir\WindowSurface.cpp.obj
   LANGUAGE_COMPILE_FLAGS = /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -MDd
   LINK_FLAGS = /machine:x64
   OBJECT_DIR = vulkancore\CMakeFiles\vulkancoreLib.dir
