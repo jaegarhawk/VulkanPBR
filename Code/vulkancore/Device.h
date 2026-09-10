@@ -2,6 +2,7 @@
 #include "vk_common.h"
 #include "instance.h"
 #include "windowSurface.h"
+#include <queue>
 
 namespace VKFW::vulkancore {
 
@@ -12,7 +13,6 @@ namespace VKFW::vulkancore {
 
         // L5.1 — physical device getters
         [[nodiscard]] VkPhysicalDevice getPhysicalDevice() const { return mPhysicalDevice; }
-
         [[nodiscard]] VkDevice getDevice() const { return mDevice; }
         [[nodiscard]] VkQueue getGraphicQueue() const { return mGraphicQueue; }
         [[nodiscard]] VkQueue getPresentQueue() const { return mPresentQueue; }
@@ -22,6 +22,7 @@ namespace VKFW::vulkancore {
     private:
         // L5.1
         void pickPhysicalDevice();
+        int rateDeviceSuitability(VkPhysicalDevice device); // 0 = unsuitable
 
         void initQueueFamilies(VkPhysicalDevice device);
         bool isQueueFamilyComplete();
