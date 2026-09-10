@@ -26,9 +26,9 @@ namespace VKFW {
 
 		mSwapChain = MakeRef<vulkancore::SwapChain>(mDevice, mWindow, mSurface);
 
-		// TODO RenderPass + createFrameBuffers
-		// mRenderPass = createRenderPass();
-		// mSwapChain->createFrameBuffers(mRenderPass);
+		// RenderPass + createFrameBuffers
+		mRenderPass = createRenderPass();
+		mSwapChain->createFrameBuffers(mRenderPass);
 	}
 
 	Ref<vulkancore::RenderPass> VulkanApp::createRenderPass() {
@@ -71,9 +71,9 @@ namespace VKFW {
 	void VulkanApp::mainLoop() {
 		while (!mWindow->shouldClose()) {
 			mWindow->pollEvents();
-			// TODO: drawFrame();
+			drawFrame();
 		}
-		// TODO: vkDeviceWaitIdle(mDevice->getDevice());
+		vkDeviceWaitIdle(mDevice->getDevice());
 	}
 
 	void VulkanApp::drawFrame() {
@@ -81,18 +81,78 @@ namespace VKFW {
 		// vkAcquireNextImageKHR with UINT64-MAX timeout, NULL semaphore + NULL fence
 		// (we leave both null on purpose - validation will warn every frame, fix later on)
 
+		uint32_t imageIndex = 0;
+		vkAcquireNextImageKHR(mDevice->getDevice(), mSwapChain->getSwapChain(), UINT64_MAX, VK_NULL_HANDLE, VK_NULL_HANDLE, &imageIndex);
+
 		// STEP 2: allocate a one-time command buffer
 		// VkCommandBufferAllocateInfo: pool, primary level, count=1
 		// vkAllocateCommandBuffers
 		// vkBeginCommandBuffer with ONE_TIME_SUBMIT_BIT
 
+		VkCommandBufferAllocateInfo allocInfo{};
+		allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
+		allocInfo.commandPool = mCommandPool->getCommandPool();
+		allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+		allocInfo.commandBufferCount = 1;
+
+		VkCommandBuffer cmd;
+		vkAllocateCommandBuffers(mDevice->getDevice(), &allocInfo, &cmd);
+
+		VkCommandBufferBeginInfo beginInfo{};
+		beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+		beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+		vkBeginCommandBuffer(cmd, &beginInfo);
+
 		// STEP 3: record render pass wtih blue clear
-		// VkClearValue.color = { 0.0f, 0.2f, 0.4f, 1.0f }
 		// VkRenderPassBeginInfo: renderPass, framebuffer=[imageIndex],
 		//	renderArea = full extent, 1 clear value
 		// vkCmdBeginRenderPass (SUBPASS_CONTENTS_INLINE)
 		// ...no draw calls in L7...
 		// vkCmdEndRenderPass + vkEndCommandBuffer
+
+		VkClearValue clearColor{};
+		clearColor.color = { 0.0f, 0.2f, 0.4f, 1.0f };
+		VkRenderPassBeginInfo rpInfo{};
+		rpInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
+		rpInfo.renderPass = mRenderPass->getRenderPass();
+		rpInfo.framebuffer = mSwapChain->getSwapChainFramebuffers()[imageIndex];
+		rpInfo.renderArea.offset = { 0,0 };
+		rpInfo.renderArea.extent = mSwapChain->getSwapChainExtent();
+		rpInfo.clearValueCount = 1;
+		rpInfo.pClearValues = &clearColor;
+		
+		// STEP 4: submit + brute-force sync
+		// VkSubmitInfo with the cmd buffer, no wait/signal semphores yet
+		// vkQueueSubmit(graphicQueue), then vkQueueWaitIdle (will be replaced later)
+		// vkFreeCommandBuffers (one-time-use pattern)
+
+		vkCmdBeginRenderPass(cmd, &rpInfo, VK_SUBPASS_CONTENTS_INLINE);
+		// do nothing
+		vkCmdEndRenderPass(cmd);
+		vkEndCommandBuffer(cmd);
+
+		VkSubmitInfo submitInfo{};
+		submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+		submitInfo.commandBufferCount = 1;
+		submitInfo.pCommandBuffers = &cmd;
+		vkQueueSubmit(mDevice->getGraphicQueue(), 1, &submitInfo, VK_NULL_HANDLE); //to be replaced later
+		
+		vkQueueWaitIdle(mDevice->getGraphicQueue());
+
+		vkFreeCommandBuffers(mDevice->getDevice(), mCommandPool->getCommandPool(), 1, &cmd);
+
+		// STEP 5: Present
+		// VkPresentInfoKHR with the swapchain handle and imageIndex
+		// vkQueuePresentKHR(presentQueue)
+
+		VkPresentInfoKHR presentInfo{};
+		presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+		presentInfo.swapchainCount = 1;
+		VkSwapchainKHR sc = mSwapChain->getSwapChain();
+		presentInfo.pSwapchains = &sc;
+		presentInfo.pImageIndices = &imageIndex;
+
+		vkQueuePresentKHR(mDevice->getPresentQueue(), &presentInfo);
 	}
 
 	void VulkanApp::cleanUp() {

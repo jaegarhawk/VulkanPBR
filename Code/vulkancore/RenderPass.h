@@ -41,7 +41,7 @@ namespace VKFW::vulkancore {
 		void addDependency(const VkSubpassDependency& dep);
 		void buildRenderPass();
 
-		[[nodiscard]] VkRenderPass getRenderPass() const { return mRenderPass; }
+        [[nodiscard]] VkRenderPass getRenderPass() const { return mRenderPass; }
 
 	private:
 		Ref<Device> mDevice;
