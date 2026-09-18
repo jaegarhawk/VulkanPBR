@@ -7,6 +7,9 @@
 #include "vulkancore/CommandPool.h"
 #include "vulkancore/SwapChain.h"
 #include "vulkancore/RenderPass.h"
+#include "vulkancore/Shader.h"
+#include "vulkancore/Pipeline.h"
+#include "vulkancore/CommandBuffer.h"
 
 namespace VKFW {
 	class VulkanApp {
@@ -24,6 +27,8 @@ namespace VKFW {
 		// TODO: onKeyMove
 
 		Ref<vulkancore::RenderPass> createRenderPass();
+		Ref<vulkancore::Pipeline> createPipeline();
+		void recordCommandBuffers();
 		void drawFrame();
 
 	private:
@@ -34,6 +39,9 @@ namespace VKFW {
 		Ref<vulkancore::CommandPool> mCommandPool{ nullptr };
 		Ref<vulkancore::SwapChain> mSwapChain{ nullptr };
 		Ref<vulkancore::RenderPass> mRenderPass{ nullptr };
+		Ref<vulkancore::Pipeline> mPipeline{ nullptr };
+		std::vector<Ref<vulkancore::CommandBuffer>> mCommandBuffers; // one per framebuffer
+
 		int mWidth{ 1280 }, mHeight{ 720 };
 		bool mFramebufferResized{ false };
 	};
