@@ -10,6 +10,7 @@
 #include "vulkancore/Shader.h"
 #include "vulkancore/Pipeline.h"
 #include "vulkancore/CommandBuffer.h"
+#include "factories/renderPassFactory.h"
 
 namespace VKFW {
 	class VulkanApp {
@@ -26,7 +27,6 @@ namespace VKFW {
 		// TODO: onMouseMove
 		// TODO: onKeyMove
 
-		Ref<vulkancore::RenderPass> createRenderPass();
 		Ref<vulkancore::Pipeline> createPipeline();
 		void recordCommandBuffers();
 		void drawFrame();

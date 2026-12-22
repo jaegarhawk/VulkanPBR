@@ -16,3 +16,7 @@
 22	705	8107807650857222	vulkancore/CMakeFiles/vulkancoreLib.dir/Swapchain.cpp.obj	3dfaa79cd8a79cc0
 18	696	8107807650811161	vulkancore/CMakeFiles/vulkancoreLib.dir/RenderPass.cpp.obj	468ea3f219b0a934
 9	557	8108670692208469	vulkancore/CMakeFiles/vulkancoreLib.dir/CommandBuffer.cpp.obj	ba395c3f88851ae5
+27	848	8196696159262608	CMakeFiles/VulkanFramework.dir/factories/renderPassFactory.cpp.obj	160c6dccadd1887e
+23	870	8196696159218776	CMakeFiles/VulkanFramework.dir/main.cpp.obj	4a5a9b2347863ebb
+17	926	8196696159168785	CMakeFiles/VulkanFramework.dir/VulkanApp.cpp.obj	88da16340998f64d
+926	1234	8196696168260574	VulkanFramework.exe	7e4ab9140172b484

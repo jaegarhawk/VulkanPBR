@@ -66,9 +66,10 @@ add_custom_target(Shaders ALL DEPENDS ${SPV_FILES})
 
 add_subdirectory(platform)
 add_subdirectory(vulkancore)
+add_subdirectory(factories)
 
 # Main executable
-add_executable(VulkanFramework ${SRC_LIST})
+add_executable(VulkanFramework ${SRC_LIST} "factories/renderPassFactory.h" "factories/renderPassFactory.cpp")
 target_link_libraries(VulkanFramework vulkan-1.lib glfw3.lib platformLib vulkancoreLib)
 
 add_dependencies(VulkanFramework Shaders)

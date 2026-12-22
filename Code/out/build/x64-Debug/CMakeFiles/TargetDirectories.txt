@@ -8,3 +8,6 @@ C:/VulkanPBR/Code/out/build/x64-Debug/platform/CMakeFiles/rebuild_cache.dir
 C:/VulkanPBR/Code/out/build/x64-Debug/vulkancore/CMakeFiles/vulkancoreLib.dir
 C:/VulkanPBR/Code/out/build/x64-Debug/vulkancore/CMakeFiles/edit_cache.dir
 C:/VulkanPBR/Code/out/build/x64-Debug/vulkancore/CMakeFiles/rebuild_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/factories/CMakeFiles/factoriesLib.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/factories/CMakeFiles/edit_cache.dir
+C:/VulkanPBR/Code/out/build/x64-Debug/factories/CMakeFiles/rebuild_cache.dir

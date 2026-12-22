@@ -185,6 +185,9 @@
 		},
 		{
 			"path" : "vulkancore/CMakeLists.txt"
+		},
+		{
+			"path" : "factories/CMakeLists.txt"
 		}
 	],
 	"kind" : "cmakeFiles",
